@@ -1,0 +1,393 @@
+/* Tombol liquid glass, panel, dan sakelar dari Saverly */
+:root{--ink:#fff;--ink-2:#ffffffb8;--ink-3:#ffffff73;--glass:#ffffff0f;--glass-hi:#ffffff1f;--border:#ffffff24;--shadow:#000000f2;--acc:#a78bfa;--acc-rgb:167,139,250;--r-lg:22px;--ease:cubic-bezier(.25,1,.5,1);--spring:cubic-bezier(.34,1.56,.5,1);--font-sans:Inter,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@property --angle-1{syntax:"<angle>";inherits:false;initial-value:-75deg}
+@property --angle-2{syntax:"<angle>";inherits:false;initial-value:-45deg}
+
+.button-wrap{position:relative;z-index:2;display:inline-block;border-radius:999vw;
+  background:transparent;pointer-events:none;font-size:14px;
+  transition:all .4s var(--ease)}
+.button-wrap.block{display:block;width:100%}
+.button-wrap.block .lg-btn{width:100%}
+.button-wrap.sm{font-size:12px}
+.button-wrap.lg{font-size:15px}
+.button-shadow{--c:2em;position:absolute;
+  width:calc(100% + var(--c));height:calc(100% + var(--c));
+  top:calc(0% - var(--c)/2);left:calc(0% - var(--c)/2);
+  filter:blur(clamp(2px,.125em,12px));overflow:visible;pointer-events:none}
+.button-shadow::after{content:"";position:absolute;z-index:0;inset:0;border-radius:999vw;
+  background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.25));
+  width:calc(100% - var(--c) - .25em);height:calc(100% - var(--c) - .25em);
+  top:calc(var(--c) - .5em);left:calc(var(--c) - .875em);
+  padding:.125em;box-sizing:border-box;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  transition:all .4s var(--ease);opacity:1}
+.lg-btn{--bw:clamp(1px,.0625em,4px);all:unset;cursor:pointer;position:relative;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);pointer-events:auto;z-index:3;display:inline-block;
+  background:linear-gradient(-75deg,rgba(255,255,255,.06),rgba(255,255,255,.18),rgba(255,255,255,.06));
+  border-radius:999vw;
+  box-shadow:inset 0 .125em .125em rgba(0,0,0,.3),inset 0 -.125em .125em rgba(255,255,255,.12),
+    0 .25em .5em -.125em rgba(0,0,0,.8),inset 0 0 .1em .25em rgba(255,255,255,.12),0 0 0 0 #fff;
+  backdrop-filter:blur(clamp(1px,.125em,4px));-webkit-backdrop-filter:blur(clamp(1px,.125em,4px));
+  transition:all .4s var(--ease)}
+[data-theme="white"] .lg-btn{
+  background:linear-gradient(-75deg,rgba(0,0,0,.03),rgba(0,0,0,.09),rgba(0,0,0,.03));
+  box-shadow:inset 0 .125em .125em rgba(0,0,0,.1),inset 0 -.125em .125em rgba(255,255,255,.7),
+    0 .25em .5em -.125em rgba(0,0,0,.15),inset 0 0 .1em .25em rgba(0,0,0,.05);
+}
+.lg-btn:hover{transform:scale(.975);backdrop-filter:blur(.01em);
+  box-shadow:inset 0 .125em .125em rgba(0,0,0,.3),inset 0 -.125em .125em rgba(255,255,255,.16),
+    0 .15em .15em -.1em rgba(0,0,0,.85),inset 0 0 .05em .1em rgba(255,255,255,.25),0 0 0 0 #fff}
+.lg-btn span{position:relative;display:block;user-select:none;
+  font-family:var(--font-sans);letter-spacing:-.02em;font-weight:600;font-size:1em;
+  color:rgba(255,255,255,.96);text-shadow:0em .25em .05em rgba(0,0,0,.4);
+  transition:all .4s var(--ease);padding-inline:1.5em;padding-block:.85em;
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-theme="white"] .lg-btn span{color:var(--ink);text-shadow:none}
+.lg-btn span::after{content:"";display:block;position:absolute;
+  width:calc(100% - var(--bw));height:calc(100% - var(--bw));
+  top:calc(0% + var(--bw)/2);left:calc(0% + var(--bw)/2);
+  box-sizing:border-box;border-radius:999vw;overflow:clip;
+  background:linear-gradient(var(--angle-2),rgba(255,255,255,0) 0%,rgba(255,255,255,.5) 40% 50%,rgba(255,255,255,0) 55%);
+  z-index:3;mix-blend-mode:screen;pointer-events:none;background-size:200% 200%;
+  background-position:0% 50%;background-repeat:no-repeat;
+  transition:background-position .5s var(--ease),--angle-2 .5s var(--ease)}
+.lg-btn:hover span::after{background-position:25% 50%}
+.lg-btn:active span::after{background-position:50% 15%;--angle-2:-15deg}
+.lg-btn::after{content:"";position:absolute;z-index:1;inset:0;border-radius:999vw;
+  width:calc(100% + var(--bw));height:calc(100% + var(--bw));
+  top:calc(0% - var(--bw)/2);left:calc(0% - var(--bw)/2);
+  padding:var(--bw);box-sizing:border-box;
+  background:conic-gradient(from var(--angle-1) at 50% 50%,
+    rgba(255,255,255,.7),rgba(255,255,255,0) 5% 40%,rgba(255,255,255,.7) 50%,
+    rgba(255,255,255,0) 60% 95%,rgba(255,255,255,.7)),
+    linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.22));
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  transition:all .4s var(--ease),--angle-1 .5s ease;
+  box-shadow:inset 0 0 0 calc(var(--bw)/2) rgba(255,255,255,.2)}
+[data-theme="white"] .lg-btn::after{
+  background:conic-gradient(from var(--angle-1) at 50% 50%,
+    rgba(0,0,0,.55),rgba(0,0,0,0) 5% 40%,rgba(0,0,0,.55) 50%,
+    rgba(0,0,0,0) 60% 95%,rgba(0,0,0,.55)),
+    linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.15));
+  box-shadow:inset 0 0 0 calc(var(--bw)/2) rgba(0,0,0,.1);
+}
+.lg-btn:hover::after{--angle-1:-125deg}
+.lg-btn:active::after{--angle-1:-75deg}
+.button-wrap:has(.lg-btn:hover) .button-shadow{filter:blur(clamp(2px,.0625em,6px))}
+.button-wrap:has(.lg-btn:hover) .button-shadow::after{top:calc(var(--c) - .875em);opacity:1}
+.button-wrap:has(.lg-btn:active){transform:rotate3d(1,0,0,25deg)}
+.button-wrap:has(.lg-btn:active) .button-shadow{filter:blur(clamp(2px,.125em,12px))}
+.button-wrap:has(.lg-btn:active) .button-shadow::after{top:calc(var(--c) - .5em);opacity:.75}
+.lg-btn[data-active="true"]{background:linear-gradient(-75deg,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),.42),rgba(var(--acc-rgb),.22))}
+.lg-btn[data-tone="solid"]{background:linear-gradient(-75deg,#fff,#e8e8e8,#fff)}
+.lg-btn[data-tone="solid"] span{color:#000;text-shadow:none}
+.lg-btn[data-tone="solid"]::after{box-shadow:inset 0 0 0 calc(var(--bw)/2) rgba(0,0,0,.15)}
+.lg-btn[data-tone="danger"]{background:linear-gradient(-75deg,rgba(255,80,80,.25),rgba(255,80,80,.45),rgba(255,80,80,.25))}
+.lg-btn[data-tone="danger"] span{color:#fff}
+
+.glass{position:relative;border-radius:var(--r-lg);
+  background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.03),
+    0 28px 56px -34px var(--shadow),0 0 40px -20px rgba(255,255,255,.1);
+  backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  transition:all .35s var(--ease)}
+[data-theme="white"] .glass{
+  background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.65));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.02),
+    0 28px 56px -34px rgba(0,0,0,.15),0 0 40px -20px rgba(0,0,0,.04);
+}
+
+  .liquid-toggle {
+    --transition: 0.2s;
+    --ease: ease-out;
+  }
+  [data-pressed=true] .liquid__track {
+    min-height: 30px;
+  }
+  [data-bounce='true'] .liquid-toggle:is(:active,[data-pressed="true"]) {
+    --transition: 0.6s;
+    --ease: linear(
+      0 0%,
+      0.6091 3.69%,
+      1.0259 7.24%,
+      1.1733 9.05%,
+      1.283 10.92%,
+      1.3562 12.87%,
+      1.3948 14.95%,
+      1.4014 16.03%,
+      1.3999 17.16%,
+      1.3731 19.64%,
+      1.3202 22.27%,
+      1.1394 29.39%,
+      1.0582 33.17%,
+      0.9943 37.45%,
+      0.9734 39.64%,
+      0.9593 41.92%,
+      0.9505 45.08%,
+      0.9517 48.7%,
+      0.9924 63.02%,
+      1.0046 71.2%,
+      1.0061 78.24%,
+      1 100%
+    );
+  }
+  .indicator--masked .mask {
+    translate: calc(
+        (var(--complete) / 100) * (100cqi - 60cqi - (0 * var(--border)))
+      ) -50%;
+    /* transition-property: scale; */
+    /* this would work with scale if not for Safari getting funny about the mask */
+    transition-property: height, width, margin, scale;
+    transition-duration: var(--transition);
+    transition-timing-function: var(--ease);
+    will-change: height, width, margin;
+  }
+  .wrapper {
+    clip-path: inset(0 0 0 0 round 100px);
+    filter: blur(6px);
+    transition: filter var(--transition) var(--ease);
+  }
+  [aria-pressed='true']:not([data-active='true']) .liquid__track {
+    left: calc(var(--border) * 6);
+  }
+  .liquid__track {
+    left: 0;
+    transition-property: height, width, filter, left;
+    transition-duration: var(--transition);
+    transition-timing-function: var(--ease);
+    translate: calc(
+        (var(--complete) / 100) * (100cqi - 100% - (6 * var(--border)))
+      ) -50%;
+  }
+  [data-mapped=false] .liquid__track {
+    transition-property: height, width, filter, left, background;
+    transition-duration: var(--transition), var(--transition), var(--transition), var(--transition), calc(var(--transition) * 0.5);
+    transition-timing-function: var(--ease), var(--ease), var(--ease), var(--ease), ease-out;
+  }
+  .indicator__liquid {
+    translate: calc(
+        (var(--complete) / 100) * (100cqi - 100% - (2 * var(--border)))
+      ) -50%;
+    transition-property: scale;
+    transition-duration: var(--transition);
+    transition-timing-function: var(--ease);
+    /* transform: scale(var(--scale-x, 1), var(--scale-y, 1)); */
+  }
+  .indicator__liquid :is(.cover, .shadow) {
+    transition: opacity var(--transition) var(--ease);
+  }
+  /* these are the actual changes when we scale up */
+  /* these should also with a [data-active=true] when [data-debug=true] */
+  [data-active='true'] .indicator--masked .mask,
+  .liquid-toggle:active .indicator--masked .mask {
+    height: calc((100% - (2 * var(--border))) * (1.65 - (var(--delta, 0) * 0.025)));
+    width: calc((60% - (2 * var(--border))) * (1.65 + (var(--delta, 0) * 0.025)));
+    margin-left: calc((60% - (2 * var(--border))) * ((.65 + (var(--delta, 0) * 0.025)) * -0.5));
+    /* we can't use scale because of Safari flashing the mask color on change... */
+    /* scale: 1.65; */
+  }
+  [data-active='true'] .indicator__liquid,
+  .liquid-toggle:active .indicator__liquid {
+    scale: calc(1.65 + (var(--delta, 0) * 0.025)) calc(1.65 - (var(--delta, 0) * 0.025));
+  }
+
+  [data-active='true'] .wrapper,
+  .liquid-toggle:active .wrapper {
+    filter: blur(0px);
+  }
+
+  [data-active='true'] .indicator__liquid .shadow,
+  .liquid-toggle:active .indicator__liquid .shadow {
+    opacity: 1;
+  }
+
+  [data-active='true'] .indicator__liquid .cover,
+  .liquid-toggle:active .indicator__liquid .cover {
+    opacity: 0;
+  }
+
+  [data-active='true'] .indicator__liquid .liquid__track,
+  .liquid-toggle:active .indicator__liquid .liquid__track {
+    left: calc(var(--border) * 3);
+    height: calc((var(--height) * 1px) - (6 * var(--border)));
+  }
+
+  /* this is the button */
+  [data-mapped=false] .liquid-toggle {
+    --progress: round(down, var(--complete), 85);
+    --checked: hsl(
+      var(--hue, 144),
+      calc((8 + (var(--progress) / 85 * (92))) * 1%),
+      calc((81 - (var(--progress) / 85 * (81 - 43))) * 1%)
+    );
+    .indicator, .indicator--masked {
+      transition: background calc(var(--transition) * 0.5) ease-out;
+    }
+    .liquid__shadow {
+      transition: box-shadow calc(var(--transition) * 0.5) ease-out;
+    }
+  }
+
+  .liquid-toggle {
+    --unchecked: hsl(218, 8%, 81%);
+    /* --checked: hsl(144, 100%, 43%); */
+    --checked: hsl(
+      var(--hue, 144),
+      calc((8 + (var(--complete) / 100 * (92))) * 1%),
+      calc((81 - (var(--complete) / 100 * (81 - 43))) * 1%)
+    );
+    --control: hsl(300, 100%, 100%);
+    --border: 5px;
+    --width: 140;
+    --height: 60;
+    height: calc(var(--height) * 1px);
+    width: calc(var(--width) * 1px);
+    border-radius: 100px;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    overflow: visible;
+    container-type: inline-size;
+    background: #0000;
+    transition: outline var(--transition) var(--ease);
+    outline-offset: 2px;
+
+    * {
+      pointer-events: none;
+    }
+  }
+
+  .liquid-toggle:focus-visible {
+    outline: 4px solid color-mix(in oklch, var(--checked), #0000);
+  }
+
+  .liquid-toggle:active {
+    outline: none;
+  }
+  .liquid-toggle[data-active='true']:focus-visible {
+    outline: 4px solid #0000;
+  }
+
+  .indicator {
+    border-radius: 100px;
+    pointer-events: none;
+    height: 100%;
+    width: 100%;
+    background: var(--checked);
+    /* outline: 2px dashed canvasText; */
+    position: absolute;
+    top: 50%;
+    scale: 1;
+    left: 50%;
+    translate: -50% -50%;
+  }
+
+  .knockout {
+    height: calc(var(--height) * 1px);
+    width: calc(var(--width) * 1px);
+    border-radius: 100px;
+    filter: url(#remove-black);
+    position: absolute;
+    inset: 0;
+    will-change: filter, scale;
+    transform: translate3d(0, 0, 0);
+  }
+  .indicator--masked {
+    background: var(--checked);
+    z-index: 12;
+    height: 100%;
+    width: 100%;
+    translate: -50% -50%;
+    container-type: inline-size;
+
+    .mask {
+      position: absolute;
+      height: calc(100% - (2 * var(--border)));
+      width: calc(60% - (2 * var(--border)));
+      top: 50%;
+      background: #000;
+      left: var(--border);
+      border-radius: 100px;
+    }
+  }
+
+  .wrapper {
+    position: absolute;
+    inset: 0;
+    border-radius: 100px;
+  }
+
+  .liquids {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(0, 0, 0);
+    border-radius: 100px;
+    overflow: hidden;
+    filter: url(#goo);
+
+    .liquid__shadow {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0px 0px 3px 4px var(--checked),
+        inset calc(((var(--complete) / 100) * 8px) + -4px) 0px 3px 4px
+          var(--checked);
+      border-radius: 100px;
+    }
+
+    .liquid__track {
+      content: '';
+      height: calc((var(--height) * 1px) - (0 * var(--border)));
+      width: calc((var(--width) * 1px) - (0 * var(--border)));
+      background: var(--checked);
+      border-radius: 100px;
+      position: absolute;
+      top: 50%;
+    }
+  }
+
+  .indicator__liquid {
+    position: absolute;
+    height: calc(100% - (2 * var(--border)));
+    width: calc(60% - (2 * var(--border)));
+    container-type: inline-size;
+    top: 50%;
+    /* only apply a background if you don't want to see underneath */
+    background: #0000;
+    left: var(--border);
+    border-radius: 100px;
+
+    .shadow {
+      opacity: 0;
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 100px;
+      box-shadow: 1px -1px 2px hsl(0 0% 100% / 0.5) inset,
+        0px -1px 2px hsl(0 0% 100% / 0.5) inset,
+        -1px -1px 2px hsl(0 0% 100% / 0.5) inset,
+        1px 1px 2px hsl(0 0% 30% / 0.5) inset,
+        -8px 4px 10px -6px hsl(0 0% 30% / 0.25) inset,
+        -1px 1px 6px hsl(0 0% 30% / 0.25) inset,
+        -1px -1px 8px hsl(0 0% 60% / 0.15), 1px 1px 2px hsl(0 0% 30% / 0.15),
+        2px 2px 6px hsl(0 0% 30% / 0.15),
+        -2px -1px 2px hsl(0 0% 100% / 0.25) inset,
+        3px 6px 16px -6px hsl(0 0% 30% / 0.5);
+      z-index: 20;
+    }
+
+    .cover {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: white;
+      border-radius: 100px;
+    }
+  }
+
+.liquid-toggle{zoom:.46;flex-shrink:0;touch-action:none;background:none;padding:0;box-shadow:none}.liquid-toggle:active{scale:1;filter:none}
+.liquid-toggle:not([data-active=true]) :is(.liquids,.knockout,.wrapper){filter:none}.liquid-toggle:not([data-active=true]) .mask{background:#fff}
