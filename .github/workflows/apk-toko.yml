@@ -20,7 +20,7 @@ jobs:
           cat > android/app/src/main/assets/js/config.js <<'ISI_BERKAS'
           // Isi dari Supabase: Project Settings > API. Pakai kunci "anon/publishable" saja.
           // JANGAN PERNAH menaruh kunci service_role di file ini.
-          export const SUPABASE_URL = 'https://uftfrzymuajdcuafythl.supabase.co';
+          export const SUPABASE_URL = 'https://gvbpohrkvurvcmlkbbex.supabase.co';
           export const SUPABASE_ANON_KEY = 'sb_publishable_PyzSVw0_ccTzy8d9lUSyWw_6r9TBViG';
           // Domain semu untuk akun username (tidak pernah dikirimi email)
           export const AKUN_DOMAIN = 'users.codinger.invalid';
